@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather App</title>
+</head>
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:360px;
+    background:white;
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+
+.container h1{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.search-box{
+    display:flex;
+    justify-content:center;
+}
+
+.search-box input{
+    width:75%;
+    padding:12px;
+    border:2px solid #0072ff;
+    border-radius:8px 0 0 8px;
+    outline:none;
+    font-size:16px;
+}
+
+.search-box button{
+    width:50px;
+    background:#0072ff;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:0 8px 8px 0;
+    font-size:18px;
+}
+
+.weather-box{
+    margin-top:25px;
+}
+
+.weather-box img{
+    width:100px;
+}
+
+.weather-box h2{
+    margin:10px 0;
+}
+
+.weather-box p{
+    margin:8px;
+    font-size:18px;
+}
+</style>
+<body>
+
+<div class="container">
+
+    <h1> Weather App</h1>
+
+    <div class="search-box">
+        <input type="text" id="city" placeholder="Enter city name">
+        <button onclick="getWeather()">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+
+    <div id="weather" class="weather-box"></div>
+
+</div>
+
+<script>
+    const apiKey = "YOUR_API_KEY";
+
+async function getWeather() {
+
+    const city = document.getElementById("city").value;
+
+    if(city===""){
+        alert("Please enter city name");
+        return;
+    }
+
+    const url =
+`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+    try{
+
+        const response = await fetch(url);
+
+        const data = await response.json();
+
+        if(data.cod!="200"){
+            document.getElementById("weather").innerHTML =
+            "<h3>City Not Found</h3>";
+            return;
+        }
+
+        document.getElementById("weather").innerHTML = `
+
+        <h2>${data.name}</h2>
+
+        <img src="https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png">
+
+        <p><b>${data.weather[0].main}</b></p>
+
+        <p>🌡 Temperature : ${data.main.temp} °C</p>
+
+        <p>💧 Humidity : ${data.main.humidity}%</p>
+
+        <p>🌬 Wind : ${data.wind.speed} m/s</p>
+
+        `;
+
+    }
+    catch(error){
+        document.getElementById("weather").innerHTML =
+        "<h3>Something went wrong!</h3>";
+    }
+
+}
+</script>
+
+</body>
+</html>
